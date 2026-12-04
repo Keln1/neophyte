@@ -1,0 +1,41 @@
+--- a/dlls/winemac.drv/cocoa_app.m
++++ b/dlls/winemac.drv/cocoa_app.m
+@@ -4443,17 +4443,6 @@
+         [self updateFullscreenWindows];
+         [self adjustWindowLevels:YES];
+ 
+-        for (NSWindow* window in [NSApp windows])
+-        {
+-            if ([window isKindOfClass:[WineWindow class]])
+-            {
+-                [(WineWindow*)window finishMinimizeAfterExit:2];
+-                [(WineWindow*)window restoreHeldMinimize];
+-            }
+-        }
+-        if (beenActive)
+-            [self unminimizeWindowIfNoneVisible];
+-        beenActive = TRUE;
+         cocoa_stats.activations++;
+ 
+         // If a Wine process terminates abruptly while it has the display captured
+@@ -4486,6 +4475,20 @@
+         }
+         else
+             cocoa_stats.resyncs_skipped++;
++
++        /* Queue display reconciliation before restoring a fullscreen game.
++         * Restoring first lets DXGI rebuild against the previous desktop mode. */
++        for (NSWindow* window in [NSApp windows])
++        {
++            if ([window isKindOfClass:[WineWindow class]])
++            {
++                [(WineWindow*)window finishMinimizeAfterExit:2];
++                [(WineWindow*)window restoreHeldMinimize];
++            }
++        }
++        if (beenActive)
++            [self unminimizeWindowIfNoneVisible];
++        beenActive = TRUE;
+ 
+         // The cursor probably moved while we were inactive.  Accumulated mouse
+         // movement deltas are invalidated.  Make sure the next mouse move event

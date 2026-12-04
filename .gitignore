@@ -1,0 +1,11 @@
+.research/
+.build/
+.DS_Store
+__pycache__/
+*.pyc
+*.dmg
+*.app/
+*.msi
+*.exe
+*.b[0-9][0-9]
+.env

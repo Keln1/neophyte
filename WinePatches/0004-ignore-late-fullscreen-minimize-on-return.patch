@@ -1,0 +1,19 @@
+--- a/dlls/winemac.drv/cocoa_window.m
++++ b/dlls/winemac.drv/cocoa_window.m
+@@ -1440,6 +1440,16 @@
+                     MACDRV_STAT_ADD(minimize_held, 1);
+                     discard |= event_mask_for_type(WINDOW_BROUGHT_FORWARD) |
+                                event_mask_for_type(WINDOW_GOT_FOCUS) |
++                               event_mask_for_type(WINDOW_LOST_FOCUS);
++                }
++                else if (mouselook_allowed && exitingFullScreen && [NSApp isActive])
++                {
++                    /* A fullscreen loss can queue a minimize after the player
++                     * has already returned. Keep the active window on screen
++                     * and tell Wine to reverse the stale minimize. */
++                    [self postDidUnminimizeEvent];
++                    discard &= ~event_mask_for_type(WINDOW_DID_UNMINIMIZE);
++                    discard |= event_mask_for_type(WINDOW_BROUGHT_FORWARD) |
+                                event_mask_for_type(WINDOW_LOST_FOCUS);
+                 }
+                 else if (exitingFullScreen && ![NSApp isActive] && !stage_manager_enabled())

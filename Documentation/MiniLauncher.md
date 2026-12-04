@@ -1,0 +1,25 @@
+# Neophyte
+
+Warframe launcher for Mac. Experimental community build for Apple Silicon on
+macOS 27 with Rosetta.
+The bundled open-source Wine runtime is built from published CodeWeavers
+sources. Wine sources, local patches, and build scripts accompany this disk
+image. This build is ad-hoc signed for local testing.
+
+1. Copy Neophyte.app to Applications and open it.
+2. Download Apple's Evaluation Environment for Windows Games from Apple
+   Developer, review its license, and select the DMG in the app.
+   https://developer.apple.com/games/game-porting-toolkit/
+3. Click download and install to fetch Warframe.msi directly from Digital
+   Extremes, or select an official MSI or EXE. The offline EXE requires all of
+   Digital Extremes' accompanying .bNN files in the same folder.
+4. Click Play to open the official launcher. It handles updates, its own
+   settings and the final Play action.
+
+The application stores an independent Wine prefix under Application Support.
+The disk image contains no game files or proprietary Apple runtime. A new
+game installation needs the storage listed at
+https://www.warframe.com/en/download.
+
+The classic launcher may rely on Wine Gecko for its news panel. Build logs
+and launch logs are stored in the application's private data directory.
