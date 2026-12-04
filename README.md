@@ -6,7 +6,7 @@ updates, and launcher settings.
 
 **Apple Silicon · macOS 27+ · Beta**
 
-[Download the beta](https://github.com/Keln1/neophyte/releases/tag/v0.1.7) · [Installation](Documentation/MiniLauncher.md) · [Performance](Documentation/Performance.md)
+[Download the beta](https://github.com/Keln1/neophyte/releases/tag/v0.1.8) · [Installation](Documentation/MiniLauncher.md) · [Performance](Documentation/Performance.md)
 
 ## Install
 
@@ -15,8 +15,10 @@ Apple Evaluation Environment for Windows Games disk image.
 
 1. Get the Neophyte DMG from this repository's Releases and drag the app into
    Applications.
-2. Open Neophyte and select the Evaluation Environment DMG obtained from
-   [Apple Developer](https://developer.apple.com/games/game-porting-toolkit/).
+2. Open Neophyte and click **Get Apple Runtime**. Download the Evaluation
+   Environment in your browser from Apple Developer. Neophyte imports it when
+   it arrives in Downloads. If the file is already on your Mac or saved
+   elsewhere, use **Choose DMG…**.
 3. Click **Download and Install**, or select an official Warframe MSI or EXE.
    An offline EXE needs its accompanying `.bNN` files in the same folder.
 4. Click **Play** to open the official launcher and let it update the game.
@@ -34,8 +36,8 @@ folder.
 
 ## Performance
 
-In the project owner's Warframe playtest, CrossOver ran at around **40 FPS**
-and Neophyte reached **90+ FPS**. These are approximate observations from one
+In the project owner's Warframe playtest on a **MacBook Pro with Apple M5**,
+CrossOver ran at around **40 FPS** and Neophyte reached **90+ FPS**. These are approximate observations from one
 playtest. There is no matched frame-time capture, so the numbers may vary
 with the scene, hardware, and settings.
 

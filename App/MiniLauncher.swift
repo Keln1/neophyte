@@ -7,12 +7,14 @@ final class LauncherModel: ObservableObject {
     @Published var activity: String?
     @Published var message: String?
     @Published var showsSettings = false
+    @Published private(set) var waitingForAppleDownload = false
     @Published private(set) var hasRuntime = false
     @Published private(set) var hasLauncher = false
 
     private let files = FileManager.default
     private let data: URL
     private let resources: URL
+    private var downloadWatch: Task<Void, Never>?
 
     init() {
         let support = URL.applicationSupportDirectory.appending(path: "Warframe Mini", directoryHint: .isDirectory)
@@ -45,12 +47,62 @@ final class LauncherModel: ObservableObject {
         }
     }
 
-    func chooseGraphicsImage() {
-        chooseFile(extensions: ["dmg"]) { url in
-            self.perform("Importing graphics runtime…") {
-                try await self.run("prepare-bundled-runtime.sh", [url.path])
-                self.message = "Graphics runtime is ready."
+    func getAppleRuntime() {
+        guard downloadWatch == nil, activity == nil, !hasRuntime else { return }
+        message = nil
+        guard NSWorkspace.shared.open(AppleRuntimeDownload.page) else {
+            message = "Could not open Apple Developer Downloads."
+            return
+        }
+
+        let downloads = files.urls(for: .downloadsDirectory, in: .userDomainMask)[0]
+        do {
+            var watch = try AppleRuntimeDownload(directory: downloads)
+            waitingForAppleDownload = true
+            downloadWatch = Task { [weak self] in
+                for _ in 0..<900 {
+                    do {
+                        try await Task.sleep(for: .seconds(2))
+                        guard let self, !Task.isCancelled else { return }
+                        if let image = try watch.completedImage() {
+                            self.downloadWatch = nil
+                            self.waitingForAppleDownload = false
+                            self.importGraphicsImage(image)
+                            return
+                        }
+                    } catch is CancellationError {
+                        return
+                    } catch {
+                        self?.stopWaitingForAppleDownload()
+                        self?.message = "Could not watch Downloads. Choose the Apple disk image manually."
+                        return
+                    }
+                }
+                self?.stopWaitingForAppleDownload()
+                self?.message = "The Apple disk image was not detected. Choose the downloaded image manually."
             }
+        } catch {
+            message = "Could not access Downloads. Choose the Apple disk image manually."
+        }
+    }
+
+    func stopWaitingForAppleDownload() {
+        downloadWatch?.cancel()
+        downloadWatch = nil
+        waitingForAppleDownload = false
+    }
+
+    func chooseGraphicsImage() {
+        stopWaitingForAppleDownload()
+        chooseFile(extensions: ["dmg"]) { url in
+            self.importGraphicsImage(url)
+        }
+    }
+
+    private func importGraphicsImage(_ url: URL) {
+        perform("Importing graphics runtime…") {
+            try await self.run("prepare-bundled-runtime.sh", [url.path])
+            self.message = "Graphics runtime is ready."
         }
     }
 
@@ -213,6 +265,9 @@ private struct LauncherView: View {
                 if let activity = model.activity {
                     ProgressView().controlSize(.small)
                     Text(activity)
+                } else if model.waitingForAppleDownload {
+                    ProgressView().controlSize(.small)
+                    Text("Waiting for the Apple download…")
                 } else {
                     Image(systemName: model.hasLauncher ? "checkmark.circle" : "arrow.down.circle")
                         .accessibilityHidden(true)
@@ -275,9 +330,14 @@ private struct LauncherView: View {
                         .buttonStyle(.bordered)
                     primary("Download and Install", icon: "arrow.down") { model.downloadInstaller() }
                 } else {
-                    Link("Game Porting Toolkit",
-                         destination: URL(string: "https://developer.apple.com/games/game-porting-toolkit/")!)
-                    primary("Choose Apple Disk Image…", icon: "opticaldisc") { model.chooseGraphicsImage() }
+                    if model.waitingForAppleDownload {
+                        Button("Stop Waiting") { model.stopWaitingForAppleDownload() }
+                    }
+                    Button("Choose DMG…") { model.chooseGraphicsImage() }
+                        .buttonStyle(.bordered)
+                    if !model.waitingForAppleDownload {
+                        primary("Get Apple Runtime", icon: "arrow.down") { model.getAppleRuntime() }
+                    }
                 }
             }
             .controlSize(.large)
@@ -295,7 +355,10 @@ private struct LauncherView: View {
     private var homeDetail: String {
         if model.hasLauncher { return "Open the official launcher to update and play Warframe." }
         if model.hasRuntime { return "Download the official installer or choose a file you already have." }
-        return "Import Apple’s Evaluation Environment disk image to enable DirectX 12."
+        if model.waitingForAppleDownload {
+            return "Download the Evaluation Environment to Downloads. Neophyte will import it automatically."
+        }
+        return "Get Apple’s Evaluation Environment to enable DirectX 12."
     }
 
     private var settings: some View {

@@ -2,6 +2,8 @@
 
 ## Owner playtest
 
+Test machine: **MacBook Pro with Apple M5**.
+
 | Launcher | Approximate FPS reported by the project owner |
 | --- | ---: |
 | CrossOver | ~40 |

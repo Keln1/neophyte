@@ -7,9 +7,12 @@ sources. Wine sources, local patches, and build scripts accompany this disk
 image. This build is ad-hoc signed for local testing.
 
 1. Copy Neophyte.app to Applications and open it.
-2. Download Apple's Evaluation Environment for Windows Games from Apple
-   Developer, review its license, and select the DMG in the app.
-   https://developer.apple.com/games/game-porting-toolkit/
+2. Click **Get Apple Runtime**. The app opens Apple Developer Downloads in
+   your browser. Sign in if prompted, review Apple’s terms, and download the
+   Evaluation Environment for Windows Games to **Downloads**. Neophyte
+   detects the completed DMG and imports it automatically. If you already
+   have the image or your browser saves to a different folder, click
+   **Choose DMG…** and select that file.
 3. Click download and install to fetch Warframe.msi directly from Digital
    Extremes, or select an official MSI or EXE. The offline EXE requires all of
    Digital Extremes' accompanying .bNN files in the same folder.
