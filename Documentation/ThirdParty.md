@@ -18,3 +18,7 @@ installer, game files, or account data.
 
 The upstream licenses apply to their respective components. No new license
 has been selected for Neophyte's own code or artwork.
+
+Neophyte 1.0 includes [Sparkle](https://sparkle-project.org/) for app
+updates. Its notice is bundled at
+`Neophyte.app/Contents/Resources/Sparkle-LICENSE.txt`.

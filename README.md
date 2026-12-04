@@ -1,63 +1,54 @@
-![Neophyte. Play Warframe on your Mac.](Documentation/Media/neophyte-cover.png)
+![Neophyte — play Warframe on your Mac](Documentation/Media/neophyte-cover.png)
 
-Neophyte is an unofficial macOS launcher for the Windows version of Warframe.
-It opens the official Warframe Launcher, which manages game downloads,
-updates, and launcher settings.
+# Neophyte
 
-**Apple Silicon · macOS 27+ · Beta**
+Play the Windows version of Warframe on Apple Silicon. Neophyte prepares
+Wine and D3DMetal, then opens Digital Extremes' own launcher to download,
+update, and play the game.
 
-[Download the beta](https://github.com/Keln1/neophyte/releases/tag/v0.1.9) · [Installation](Documentation/MiniLauncher.md) · [Performance](Documentation/Performance.md)
+**[Download Neophyte](https://github.com/Keln1/neophyte/releases/latest)** · [Setup guide](Documentation/MiniLauncher.md) · [Performance](Documentation/Performance.md)
 
-## Install
+**Apple Silicon · macOS 27+ · Rosetta**
 
-You need an Apple Silicon Mac with macOS 27 or later, Rosetta, and a compatible
-Apple Evaluation Environment for Windows Games disk image.
+## Why Neophyte
 
-1. Get the Neophyte DMG from this repository's Releases and drag the app into
-   Applications.
-2. Open Neophyte and click **Get Apple Runtime**. Download the Evaluation
-   Environment in your browser from Apple Developer. Neophyte imports it when
-   it arrives in Downloads. If the file is already on your Mac or saved
-   elsewhere, use **Choose DMG…**.
-3. Click **Download and Install**, or select an official Warframe MSI or EXE.
-   An offline EXE needs its accompanying `.bNN` files in the same folder.
-4. Click **Play** to open the official launcher and let it update the game.
-
-The beta DMG is ad-hoc signed and has not been notarized. macOS may block it on
-another Mac. See the [installation guide](Documentation/MiniLauncher.md) for
-requirements and the [beta notes](Documentation/Release-0.1.7.md) for coverage.
-
-## Settings
-
-Metal HUD shows FPS and frame time. Metal 4 is the default graphics mode.
-Metal 3 is available for compatibility testing. Changes take effect the next
-time you open the official launcher. **Files and Logs** opens Neophyte's data
-folder.
-
-## Steam login preview
-
-The optional **Play with Steam** mode is a local development preview. It
-requires a separately prepared bridge. The public DMG supports standalone
-Warframe login and omits the Steam bridge binaries. See the
-[Steam preview notes](Documentation/Steam.md) for what has been tested.
+- **Built for Warframe.** Install from the official download in Neophyte or
+  select an MSI or EXE you already have.
+- **Fullscreen and mouse input.** Wine patches handle display and focus
+  restoration and use raw HID events for Warframe's mouselook.
+- **Graphics controls.** Use Metal HUD to show frame timing, or switch between
+  the Metal 4 and Metal 3 backends from Settings.
+- **App updates.** Neophyte checks the signed GitHub update feed. You can also
+  check manually from the app menu or enable automatic installation in Settings.
 
 ## Performance
 
-In the project owner's Warframe playtest on a **MacBook Pro with Apple M5**,
-CrossOver ran at around **40 FPS** and Neophyte reached **90+ FPS**. These are approximate observations from one
-playtest. There is no matched frame-time capture, so the numbers may vary
-with the scene, hardware, and settings.
+| Launcher | FPS in the owner's playtest |
+| :--- | ---: |
+| CrossOver | ~40 |
+| Neophyte | 90+ |
 
-- **Fullscreen:** Neophyte includes fixes for restoring focus and display
-  state after switching apps. The project owner reported stable play in the
-  latest test.
-- **Mouse input:** The runtime uses a dedicated mouselook path that reads
-  raw HID mouse input. Input latency has not been measured head-to-head.
+The numbers are approximate observations from a MacBook Pro with Apple M5.
+A matched frame-time capture across both apps is still pending. The owner
+also tested a fresh Warframe download on that Mac. See the [performance
+notes](Documentation/Performance.md) for what was observed and how to run a
+repeatable comparison.
 
-See the [performance notes](Documentation/Performance.md) for what was
-observed and how a repeatable comparison would be run.
+## Get started
 
-## Build from source
+1. Download the [latest DMG](https://github.com/Keln1/neophyte/releases/latest)
+   and drag Neophyte into Applications.
+2. Click **Get Apple Runtime** and download the Evaluation Environment
+   from Apple Developer in your browser. Neophyte imports it from Downloads.
+   Use **Choose DMG…** for an existing file or another folder.
+3. Click **Download and Install** or choose an official MSI or EXE. An
+   offline EXE needs the accompanying `.bNN` files.
+4. Click **Play** to open the official Warframe Launcher.
+
+The current DMG is signed ad hoc and has not been notarized. The stable
+release uses standalone Warframe login. [Steam preview details](Documentation/Steam.md)
+
+## Build and contribute
 
 On Apple Silicon with Rosetta and the macOS 27 SDK selected:
 
@@ -66,10 +57,7 @@ BuildScripts/build-wine.sh tls
 BuildScripts/build-mini-launcher.sh
 ```
 
-The DMG is written to `.build/mini-launcher/Neophyte.dmg`. See the
-[development notes](Documentation/Development.md) for lower-level setup and
-smoke tests, and [third-party notices](Documentation/ThirdParty.md) for source
-and license information.
+[Development notes](Documentation/Development.md) · [Publishing updates](Documentation/Updates.md) · [Third-party notices](Documentation/ThirdParty.md)
 
-Neophyte is an independent community project. It is not affiliated with or
+Neophyte is an unofficial community project. It is not affiliated with or
 endorsed by Digital Extremes, Apple, CodeWeavers, or the Wine project.

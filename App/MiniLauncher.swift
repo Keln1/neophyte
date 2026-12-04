@@ -250,17 +250,24 @@ final class LauncherModel: ObservableObject {
 @main
 struct MiniLauncher: App {
     @StateObject private var model = LauncherModel()
+    @StateObject private var updates = AppUpdates()
 
     var body: some Scene {
         Window("Neophyte", id: "launcher") {
-            LauncherView(model: model)
+            LauncherView(model: model, updates: updates)
         }
         .windowResizability(.contentSize)
+        .commands {
+            CommandGroup(after: .appInfo) {
+                Button("Check for Updates…") { updates.check() }
+            }
+        }
     }
 }
 
 private struct LauncherView: View {
     @ObservedObject var model: LauncherModel
+    @ObservedObject var updates: AppUpdates
     @AppStorage("MetalHUD") private var metalHUD = false
     @AppStorage("Metal4") private var metal4 = true
 
@@ -423,6 +430,18 @@ private struct LauncherView: View {
                 }
                 .labelsHidden()
                 .fixedSize()
+            }
+            Divider()
+            HStack {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Automatic Updates")
+                    Text("Download and install Neophyte updates when the app quits.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Toggle("Automatic Updates", isOn: $updates.automaticInstallation)
+                    .labelsHidden()
+                    .toggleStyle(.switch)
             }
             Divider()
             HStack {

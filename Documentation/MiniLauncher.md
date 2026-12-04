@@ -26,3 +26,11 @@ https://www.warframe.com/en/download.
 
 The classic launcher may rely on Wine Gecko for its news panel. Build logs
 and launch logs are stored in the application's private data directory.
+
+## Updates
+
+Starting with 1.0, Neophyte checks GitHub Releases through Sparkle. Use
+**Neophyte → Check for Updates…** to check immediately. Enable **Automatic
+Updates** in Settings if you want Neophyte to download releases in the
+background and normally install them when the app quits. Updates replace
+the macOS app and leave the Warframe data folder in place.
