@@ -1,8 +1,12 @@
-# Neophyte
+![Neophyte. Play Warframe on your Mac.](Documentation/Media/neophyte-cover.png)
 
 Neophyte is an unofficial macOS launcher for the Windows version of Warframe.
 It opens the official Warframe Launcher, which manages game downloads,
 updates, and launcher settings.
+
+**Apple Silicon · macOS 27+ · Beta**
+
+[Download the beta](https://github.com/Keln1/neophyte/releases/tag/v0.1.7) · [Installation](Documentation/MiniLauncher.md) · [Performance](Documentation/Performance.md)
 
 ## Install
 
@@ -27,6 +31,18 @@ Metal HUD shows FPS and frame time. Metal 4 is the default graphics mode.
 Metal 3 is available for compatibility testing. Changes take effect the next
 time you open the official launcher. **Files and Logs** opens Neophyte's data
 folder.
+
+## Performance
+
+Neophyte ships a tuned Wine runtime with changes to fullscreen focus and mouse
+input. On an Apple M5 we recorded three short Metal HUD samples across Metal 3
+and Metal 4.
+
+![Neophyte Metal HUD sample chart](Documentation/Media/metal-hud.png)
+
+These are Neophyte-only spot checks. A matched comparison against CrossOver is
+pending. The [performance notes](Documentation/Performance.md) include all
+three observations and the comparison method.
 
 ## Build from source
 

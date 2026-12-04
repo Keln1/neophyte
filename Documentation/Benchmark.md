@@ -51,5 +51,5 @@ identify any unavailable power, GPU, input or thermal measurements.
 
 ## Current results
 
-No Warframe performance captures are available. The native Metal probe
-confirms hardware capability. The Wine smoke tests are functional tests.
+See the [performance report](Performance.md) for the available Metal HUD
+samples. There are no matched CrossOver results yet.
