@@ -1,35 +1,21 @@
 # Performance on Apple Silicon
 
-Neophyte is focused on one game. Its runtime includes changes to Wine’s
-fullscreen focus handling and mouse input. We have no matched CrossOver
-frame-time capture for Warframe, so there is no measured FPS, stutter, or
-input-latency advantage to report.
+## Owner playtest
 
-## Metal HUD samples
+| Launcher | Approximate FPS reported by the project owner |
+| --- | ---: |
+| CrossOver | ~40 |
+| Neophyte | 90+ |
 
-Three short samples from Neophyte on an Apple M5. This run explored Metal
-backends inside Neophyte. The second attempted Metal 4 sample did not return
-enough continuous HUD readings and was discarded. These spot checks do not
-establish which backend is faster in gameplay.
+The figures are a playtest observation. The scene, graphics settings, and
+frame-time traces for a controlled comparison are unavailable. Matched
+average FPS, 1% lows, stutters, and input latency remain unmeasured.
 
-![Three short Metal HUD samples from Neophyte](Media/metal-hud.png)
+The owner also reported stable gameplay in the latest test. Neophyte's
+Wine patches address fullscreen focus and display restoration and use a
+raw HID mouse input path for Warframe mouselook.
 
-| Backend | HUD FPS | Sample duration | Frames |
-| --- | ---: | ---: | ---: |
-| Metal 4 | 107.0 | 11.34 s | 1213 |
-| Metal 3 | 116.0 | 11.43 s | 1326 |
-| Metal 3 | 110.0 | 10.32 s | 1135 |
-
-[Sample data](Media/metal-hud-samples.tsv)
-
-## CrossOver comparison
-
-| Metric | Measurement |
-| --- | --- |
-| Average FPS | Pending matched capture |
-| 1% low FPS | Pending matched capture |
-| Stutters per minute | Pending matched capture |
-| Input-to-display latency | Pending hardware measurement |
+## Repeatable CrossOver comparison
 
 For a head-to-head run, use the same Mac, Warframe build, graphics API,
 resolution, presets, render scale, refresh rate, and FPS cap. Record the same

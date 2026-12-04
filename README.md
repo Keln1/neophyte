@@ -34,15 +34,19 @@ folder.
 
 ## Performance
 
-Neophyte ships a tuned Wine runtime with changes to fullscreen focus and mouse
-input. On an Apple M5 we recorded three short Metal HUD samples across Metal 3
-and Metal 4.
+In the project owner's Warframe playtest, CrossOver ran at around **40 FPS**
+and Neophyte reached **90+ FPS**. These are approximate observations from one
+playtest. There is no matched frame-time capture, so the numbers may vary
+with the scene, hardware, and settings.
 
-![Neophyte Metal HUD sample chart](Documentation/Media/metal-hud.png)
+- **Fullscreen:** Neophyte includes fixes for restoring focus and display
+  state after switching apps. The project owner reported stable play in the
+  latest test.
+- **Mouse input:** The runtime uses a dedicated mouselook path that reads
+  raw HID mouse input. Input latency has not been measured head-to-head.
 
-These are Neophyte-only spot checks. A matched comparison against CrossOver is
-pending. The [performance notes](Documentation/Performance.md) include all
-three observations and the comparison method.
+See the [performance notes](Documentation/Performance.md) for what was
+observed and how a repeatable comparison would be run.
 
 ## Build from source
 

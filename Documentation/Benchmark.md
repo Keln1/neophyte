@@ -51,5 +51,5 @@ identify any unavailable power, GPU, input or thermal measurements.
 
 ## Current results
 
-See the [performance report](Performance.md) for the available Metal HUD
-samples. There are no matched CrossOver results yet.
+See the [performance report](Performance.md) for the owner’s playtest
+observations. There are no matched CrossOver results yet.
