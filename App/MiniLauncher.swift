@@ -354,6 +354,14 @@ private struct LauncherView: View {
                 }
                 Spacer(minLength: 0)
             }
+            if model.hasLauncher {
+                Label(
+                    "Before launching the game, open the gear menu in Warframe Launcher and set Graphics API to DirectX 12.",
+                    systemImage: "info.circle.fill"
+                )
+                .font(.callout.weight(.bold))
+                .fixedSize(horizontal: false, vertical: true)
+            }
             Divider()
             HStack(spacing: 10) {
                 Spacer(minLength: 0)

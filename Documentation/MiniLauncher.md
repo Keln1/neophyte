@@ -16,8 +16,8 @@ image. This build is ad-hoc signed for local testing.
 3. Click download and install to fetch Warframe.msi directly from Digital
    Extremes, or select an official MSI or EXE. The offline EXE requires all of
    Digital Extremes' accompanying .bNN files in the same folder.
-4. Click Play to open the official launcher. It handles updates, its own
-   settings and the final Play action.
+4. Click **Play** to open the official launcher. Open its gear menu and set
+   **Graphics API → DirectX 12** before pressing **Play** in that launcher.
 
 The application stores an independent Wine prefix under Application Support.
 The disk image contains no game files or proprietary Apple runtime. A new

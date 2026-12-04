@@ -43,7 +43,8 @@ repeatable comparison.
    Use **Choose DMG…** for an existing file or another folder.
 3. Click **Download and Install** or choose an official MSI or EXE. An
    offline EXE needs the accompanying `.bNN` files.
-4. Click **Play** to open the official Warframe Launcher.
+4. Click **Play** to open the official Warframe Launcher. Open its gear menu
+   and set **Graphics API → DirectX 12** before starting the game.
 
 The current DMG is signed ad hoc and has not been notarized. The stable
 release uses standalone Warframe login. [Steam preview details](Documentation/Steam.md)
