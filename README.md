@@ -6,7 +6,7 @@ updates, and launcher settings.
 
 **Apple Silicon · macOS 27+ · Beta**
 
-[Download the beta](https://github.com/Keln1/neophyte/releases/tag/v0.1.8) · [Installation](Documentation/MiniLauncher.md) · [Performance](Documentation/Performance.md)
+[Download the beta](https://github.com/Keln1/neophyte/releases/tag/v0.1.9) · [Installation](Documentation/MiniLauncher.md) · [Performance](Documentation/Performance.md)
 
 ## Install
 
@@ -33,6 +33,13 @@ Metal HUD shows FPS and frame time. Metal 4 is the default graphics mode.
 Metal 3 is available for compatibility testing. Changes take effect the next
 time you open the official launcher. **Files and Logs** opens Neophyte's data
 folder.
+
+## Steam login preview
+
+The optional **Play with Steam** mode is a local development preview. It
+requires a separately prepared bridge. The public DMG supports standalone
+Warframe login and omits the Steam bridge binaries. See the
+[Steam preview notes](Documentation/Steam.md) for what has been tested.
 
 ## Performance
 

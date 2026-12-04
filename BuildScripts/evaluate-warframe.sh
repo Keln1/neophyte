@@ -10,12 +10,13 @@ sync_default=1
 if [ -f "$evaluation/default-sync" ]; then read -r sync_default < "$evaluation/default-sync"; fi
 
 usage() {
-    echo "Usage: $0 install /path/to/official-Warframe.msi [existing-game-folder] | prepare-launcher | launch | play [--hud] | stop" >&2
+    echo "Usage: $0 install /path/to/official-Warframe.msi [existing-game-folder] | prepare-launcher | launch [--steam] | play [--hud] | stop" >&2
     exit 64
 }
 
+steam_environment=()
 wine() {
-    env -i HOME="$evaluation/home" USER="$(id -un)" PATH=/usr/bin:/bin \
+    env -i HOME="${wine_home:-$evaluation/home}" USER="$(id -un)" PATH=/usr/bin:/bin \
         WINESERVER="$runtime/bin/wineserver" WINEPREFIX="$prefix" \
         WINEMSYNC="${WARFRAME_MSYNC:-$sync_default}" WINEESYNC=0 \
         CX_APPLEGPTK_LIBD3DSHARED_PATH="$runtime/lib/apple-d3dmetal/external/libd3dshared.dylib" \
@@ -25,7 +26,62 @@ wine() {
         WINEMAC_MOUSELOOK='Warframe.x64.exe' WINEMAC_RAW_SOURCE=hid WINEMAC_INPUT_VARIANT=precise \
         D3DM_ENABLE_METALFX="$(test ! -e "$evaluation/metalfx-enabled" || printf '1')" \
         WINEDEBUG="${wine_debug:--all,err+all}" WINEDLLOVERRIDES="${launcher_overrides:-mscoree,mshtml,winemenubuilder.exe=}" \
-        "$runtime/bin/wine" "$@"
+        ${steam_environment[@]+"${steam_environment[@]}"} "$runtime/bin/wine" "$@"
+}
+
+prepare_steam_launch() {
+    local bridge="$evaluation/steam-bridge"
+    local client="${WARFRAME_STEAM_CLIENT_DIR:-}"
+    local steam="$prefix/drive_c/Program Files (x86)/Steam"
+    local steam_registry='HKCU\Software\Digital Extremes\Warframe\SteamLauncher'
+    local file source target
+    local mappings=(
+        'steam.exe|Program Files (x86)/Steam/steam.exe'
+        'steamclient64.dll|Program Files (x86)/Steam/steamclient64.dll'
+        'x86_64-windows/lsteamclient.dll|windows/system32/lsteamclient.dll'
+    )
+
+    if [ -z "$client" ] || ! codesign --verify --strict --architecture x86_64 \
+        -R '=anchor apple generic and certificate leaf[subject.OU] = "MXGJJ98X76"' \
+        "$client/steamclient.dylib" || ! lipo -verify_arch x86_64 "$client/steamclient.dylib"; then
+        echo "Could not verify the installed Mac Steam client." >&2
+        exit 78
+    fi
+    if [ ! -f "$bridge/x86_64-unix/lsteamclient.so" ] || [ -L "$steam" ]; then
+        echo "The local Steam bridge is unavailable." >&2
+        exit 78
+    fi
+    for file in "${mappings[@]}"; do
+        source="$bridge/${file%%|*}"
+        target="$prefix/drive_c/${file#*|}"
+        if [ ! -f "$source" ] || [ -L "$target" ] ||
+            { [ -e "$target" ] && ! cmp -s "$source" "$target"; }; then
+            echo "Steam bridge file missing or conflicts with an existing installation: $target" >&2
+            exit 78
+        fi
+    done
+    mkdir -p "$steam"
+    for file in "${mappings[@]}"; do
+        source="$bridge/${file%%|*}"
+        target="$prefix/drive_c/${file#*|}"
+        if [ ! -e "$target" ]; then install -m 644 "$source" "$target"; fi
+    done
+
+    if ! wine reg query "$steam_registry" /v DownloadDir >/dev/null 2>&1; then
+        wine reg add "$steam_registry" /v DownloadDir /t REG_SZ /d "$(local_app_data)\Warframe\Downloaded" /f
+    fi
+    if ! wine reg query "$steam_registry" /v GraphicsAPI >/dev/null 2>&1; then
+        wine reg add "$steam_registry" /v GraphicsAPI /t REG_DWORD /d 1 /f
+    fi
+    steam_environment=(
+        SteamAppId=230410 SteamGameId=230410 SteamOverlayGameId=230410 STEAM_COMPAT_APP_ID=230410
+        STEAM_COMPAT_CLIENT_INSTALL_PATH="$client" WINEDLLPATH="$bridge"
+    )
+    wine_home="$HOME"
+    launcher_overrides="$launcher_overrides;steamclient64=n;lsteamclient=b"
+    arguments=( "$steam/steam.exe" --cwd "$(wine winepath -w "$(dirname "$launcher")" | tr -d '\r')" \
+        "$(wine winepath -w "$launcher" | tr -d '\r')" ${arguments[@]+"${arguments[@]}"} \
+        -cluster:public -registry:Steam )
 }
 
 local_app_data() {
@@ -110,7 +166,9 @@ PY_CLONE
         wine msiexec /i "$(wine winepath -w "$gecko")" /qn
         ;;
     launch)
-        [ "$#" -eq 1 ] || usage
+        if [ "$#" -ne 1 ]; then
+            [ "$#" -eq 2 ] && [ "$2" = "--steam" ] || usage
+        fi
         test -d "$prefix/drive_c/windows/system32"
         if wine tasklist /FI 'IMAGENAME eq Launcher.exe' /NH | grep -i 'Launcher.exe' >/dev/null; then
             echo "Warframe Launcher is already running in this prefix." >&2
@@ -127,7 +185,12 @@ PY_CLONE
         arguments=(-nocef)
         if [ -f "$evaluation/modern-launcher" ]; then arguments=(); fi
         metal_hud="${WARFRAME_METAL_HUD:-0}"
-        wine "$launcher" "${arguments[@]}" > "$evaluation/launcher-wine.log" 2>&1
+        if [ "${2:-}" = "--steam" ]; then
+            prepare_steam_launch
+            wine "${arguments[@]}" > "$evaluation/launcher-wine.log" 2>&1
+        else
+            wine "$launcher" ${arguments[@]+"${arguments[@]}"} > "$evaluation/launcher-wine.log" 2>&1
+        fi
         ;;
     play)
         case "${2:-}" in

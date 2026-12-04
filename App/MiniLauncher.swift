@@ -10,6 +10,7 @@ final class LauncherModel: ObservableObject {
     @Published private(set) var waitingForAppleDownload = false
     @Published private(set) var hasRuntime = false
     @Published private(set) var hasLauncher = false
+    @Published private(set) var hasSteamBridge = false
 
     private let files = FileManager.default
     private let data: URL
@@ -45,6 +46,9 @@ final class LauncherModel: ObservableObject {
         hasLauncher = hasRuntime && profiles.contains {
             files.fileExists(atPath: $0.appending(path: "AppData/Local/Warframe/Downloaded/Public/Tools/Launcher.exe").path)
         }
+        let bridge = data.appending(path: "steam-bridge", directoryHint: .isDirectory)
+        hasSteamBridge = ["steam.exe", "steamclient64.dll", "x86_64-windows/lsteamclient.dll", "x86_64-unix/lsteamclient.so"]
+            .allSatisfy { files.fileExists(atPath: bridge.appending(path: $0).path) }
     }
 
     func getAppleRuntime() {
@@ -149,12 +153,38 @@ final class LauncherModel: ObservableObject {
         message = "Installation complete. The official launcher will download and update the game files."
     }
 
-    func play(metalHUD: Bool, metal4: Bool) {
+    func play(metalHUD: Bool, metal4: Bool, steam: Bool = false) {
+        guard activity == nil else { return }
+        var arguments = ["launch"]
+        var environment = [
+            "WARFRAME_METAL_HUD": metalHUD ? "1" : "0",
+            "WARFRAME_D3DM_MTL4": metal4 ? "1" : "0"
+        ]
+        if steam {
+            guard let steamApp = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.valvesoftware.steam") else {
+                message = "Install Steam for macOS, sign in, and try again."
+                return
+            }
+            guard !NSRunningApplication.runningApplications(withBundleIdentifier: "com.valvesoftware.steam").isEmpty else {
+                NSWorkspace.shared.open(steamApp)
+                message = "Sign in to Steam, then click Play with Steam again."
+                return
+            }
+            let supportClient = URL.applicationSupportDirectory.appending(
+                path: "Steam/Steam.AppBundle/Steam/Contents/MacOS", directoryHint: .isDirectory
+            )
+            let appClient = steamApp.appending(path: "Contents/MacOS", directoryHint: .isDirectory)
+            guard let client = [supportClient, appClient].first(where: {
+                files.fileExists(atPath: $0.appending(path: "steamclient.dylib").path)
+            }) else {
+                message = "Steam is still setting up. Wait for the Steam window, then try again."
+                return
+            }
+            arguments.append("--steam")
+            environment["WARFRAME_STEAM_CLIENT_DIR"] = client.path
+        }
         perform("Running Warframe Launcher…") {
-            try await self.run("evaluate-warframe.sh", ["launch"], overrides: [
-                "WARFRAME_METAL_HUD": metalHUD ? "1" : "0",
-                "WARFRAME_D3DM_MTL4": metal4 ? "1" : "0"
-            ])
+            try await self.run("evaluate-warframe.sh", arguments, overrides: environment)
         }
     }
 
@@ -321,6 +351,11 @@ private struct LauncherView: View {
             HStack(spacing: 10) {
                 Spacer(minLength: 0)
                 if model.hasLauncher {
+                    if model.hasSteamBridge {
+                        Button("Play with Steam") { model.play(metalHUD: metalHUD, metal4: metal4, steam: true) }
+                            .buttonStyle(.bordered)
+                            .help("Use your session from Steam for macOS")
+                    }
                     primary("Play", icon: "play.fill") {
                         model.play(metalHUD: metalHUD, metal4: metal4)
                     }
