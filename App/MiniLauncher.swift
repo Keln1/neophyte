@@ -306,9 +306,9 @@ private struct LauncherView: View {
                     ProgressView().controlSize(.small)
                     Text("Waiting for the Apple download…")
                 } else {
-                    Image(systemName: model.hasLauncher ? "checkmark.circle" : "arrow.down.circle")
+                    Image(systemName: model.hasLauncher || model.hasRuntime ? "checkmark.circle" : "arrow.down.circle")
                         .accessibilityHidden(true)
-                    Text(model.hasLauncher ? "Launcher installed" : "Setup required")
+                    Text(model.hasLauncher ? "Launcher installed" : model.hasRuntime ? "Graphics runtime ready" : "Setup required")
                 }
                 Spacer()
                 Text("v\(model.version)").monospacedDigit()
