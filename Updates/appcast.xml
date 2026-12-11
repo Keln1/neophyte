@@ -4,15 +4,15 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
   <channel>
     <title>Neophyte Releases</title>
     <item>
-      <title>Neophyte 1.0.1</title>
-      <pubDate>Fri, 04 Dec 2026 22:19:03 GMT</pubDate>
-      <sparkle:version>12</sparkle:version>
-      <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+      <title>Neophyte 1.0.2</title>
+      <pubDate>Fri, 11 Dec 2026 10:18:15 GMT</pubDate>
+      <sparkle:version>13</sparkle:version>
+      <sparkle:shortVersionString>1.0.2</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
-      <enclosure url="https://github.com/Keln1/neophyte/releases/download/v1.0.1/Neophyte-1.0.1.dmg" length="320778198" type="application/octet-stream" sparkle:edSignature="oFo3sbzZuwuPS/oz65whG+GU0A5RcaNw4WI9QHspbNZh4qhcKWXmkAh2QsZMjFSzAV66OXrrpZ8pcJ9Gn6YXDg=="></enclosure>
+      <enclosure url="https://github.com/Keln1/neophyte/releases/download/v1.0.2/Neophyte-1.0.2.dmg" length="321402648" type="application/octet-stream" sparkle:edSignature="R9O1Z7KdACoRTaJZyWXWRm/hMIE4nrcsmSwOyzqeGeodgG0qxfX7Ttz5IMBW2NzywGH5O86M2AubaoZ9ZblrAg=="></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: wk5tT1MtqutPO2t0V6u/APqAlZ0kAlJCtunNhliZlJEUM3l+LJBpJysxqXtw+H03JSvaUEy9CHwMvIYt217IAg==
+edSignature: foavLNWk5EuCpvgA+XYF5St4UIavrSAmkwTR/FeaC9BTrOOc+m83YoERPO9CmOUWuFLW/l+9UJK1bcaK0d/wDw==
 length: 1022
 -->
